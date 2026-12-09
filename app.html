@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>frasha</title>
+<meta name="theme-color" content="#0e0e10">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--orange:#FF5A1F;--orange2:#ff7a47;--green:#2fbf71;--yellow:#e9b949;--red:#e5484d;--r:20px;--r2:14px}
+[data-theme=dark]{--bg:#0e0e10;--bg2:#141416;--card:#18181b;--card2:#1f1f23;--line:#2a2a2f;--text:#f3efe8;--muted:#9b978f;--soft:#d8d3ca;--shadow:0 16px 40px #0009;--nav:#121214f2;--input:#0f0f11}
+[data-theme=light]{--bg:#F4F1EA;--bg2:#ece8df;--card:#ffffff;--card2:#faf8f3;--line:#e2ddd2;--text:#111418;--muted:#6b6a66;--soft:#3a3935;--shadow:0 12px 30px #1114180f;--nav:#f4f1eaf2;--input:#faf8f3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh;transition:background .25s,color .25s}
+[data-theme=dark] body{background:radial-gradient(700px 400px at 85% -10%,#ff5a1f22,transparent 70%),var(--bg)}
+button,input,textarea,select{font:inherit}button{border:0;cursor:pointer;background:none;color:inherit}a{color:inherit;text-decoration:none}
+.app{max-width:1100px;margin:0 auto;padding:14px 14px 110px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 14px}
+.wordmark{display:inline-flex;align-items:flex-end;gap:2px;direction:ltr;font-family:Manrope,sans-serif;font-weight:800;font-size:30px;letter-spacing:-1.5px;line-height:1;color:var(--text);position:relative}
+.wordmark .spark{position:absolute;right:-6px;top:-12px;width:14px;height:14px}
+.head-right{display:flex;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--line);background:var(--card);border-radius:999px;color:var(--soft);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--yellow)}.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}.iconbtn svg{width:18px;height:18px}
+.section{display:none;animation:fade .18s ease}.section.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1}}
+.grid{display:grid;gap:12px}.cards{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.metric .label{color:var(--muted);font-size:12px}.metric .num{font-size:30px;font-weight:800;margin:8px 0 2px}.metric .hint{font-size:11px;color:var(--muted)}
+.orange{color:var(--orange)}.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}
+.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}.between{justify-content:space-between}
+.field{display:grid;gap:6px;margin-bottom:10px}.field label{font-size:12px;color:var(--muted)}
+input,textarea,select{width:100%;background:var(--input);border:1px solid var(--line);color:var(--text);border-radius:var(--r2);padding:12px;outline:0}
+textarea{min-height:90px;resize:vertical;line-height:1.8}input:focus,textarea:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff5a1f22}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:var(--r2);background:var(--card2);color:var(--text);border:1px solid var(--line);min-height:44px;font-weight:600}
+.btn:hover{filter:brightness(1.06)}.btn.primary{background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 10px 28px #ff5a1f44}
+.btn.good{color:var(--green);border-color:#2fbf7155}.btn.warn{color:var(--yellow);border-color:#e9b94955}.btn.danger{color:var(--red);border-color:#e5484d55}
+.btn:disabled{opacity:.5;cursor:not-allowed}.btn svg{width:17px;height:17px}.btn.sm{padding:8px 10px;min-height:34px;font-size:12px;border-radius:11px}
+.split{display:flex;gap:8px}.split>*{flex:1}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stage{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer}.stage b{display:block;font-size:20px}.stage span{font-size:11px;color:var(--muted)}
+.list{display:grid;gap:10px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+.bhead{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:start}
+.avatar{width:48px;height:48px;border-radius:14px;object-fit:cover;background:var(--card2);display:grid;place-items:center;color:var(--orange);font-weight:800;font-size:18px}
+.uname{direction:ltr;display:inline-flex;align-items:center;gap:6px;font-weight:800;cursor:pointer;padding:4px 8px;border-radius:9px;background:var(--card2);border:1px dashed var(--line)}
+.uname svg{width:14px;height:14px;color:var(--muted)}
+.tag{font-size:11px;padding:5px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.o{color:var(--orange);border-color:#ff5a1f55}
+.checks{display:grid;gap:5px;margin:10px 0 6px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:12px;align-items:start;line-height:1.7}
+.chk i{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;margin-top:3px}
+.chk.pass i{background:#2fbf7122;color:var(--green)}.chk.fail i{background:#e5484d22;color:var(--red)}.chk.unknown i{background:#e9b94922;color:var(--yellow)}.chk.ai i{background:#ff5a1f22;color:var(--orange)}
+.chk b{font-weight:600}.chk .t{color:var(--muted)}
+.err{background:#e5484d14;border:1px solid #e5484d44;color:var(--red);border-radius:12px;padding:8px 10px;font-size:12px;margin-top:6px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.actions select{width:auto;padding:8px 10px;border-radius:11px;font-size:12px;min-height:34px}
+.progress{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}.progress i{display:block;height:100%;background:var(--orange);width:0;transition:width .3s}
+.log{direction:rtl;font-size:12px;line-height:1.9;max-height:260px;overflow:auto;background:var(--input);border:1px solid var(--line);border-radius:14px;padding:10px}
+.mono{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:pre-wrap;background:var(--input);border:1px solid var(--line);border-radius:14px;padding:10px;overflow:auto;max-height:420px}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;border:1px dashed var(--line);border-radius:18px}
+.toast{position:fixed;right:14px;left:14px;bottom:96px;z-index:50;background:var(--card);border:1px solid var(--orange);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);display:none;font-size:13px}.toast.show{display:block}
+.loader{width:16px;height:16px;border:2px solid #fff5;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--nav);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.bottom-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav{display:grid;place-items:center;gap:3px;color:var(--muted);font-size:10px;padding:8px 2px;border-radius:14px;transition:.15s}.nav svg{width:22px;height:22px}
+.nav.active{color:var(--orange)}.nav.active svg{filter:drop-shadow(0 4px 10px #ff5a1f66)}
+.nav.center{transform:translateY(-16px)}.nav.center .ring{width:58px;height:58px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff;box-shadow:0 12px 30px #ff5a1f66;border:4px solid var(--bg)}
+.nav.center .ring svg{width:26px;height:26px}
+.hidden{display:none}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:430px){.app{padding:10px 10px 110px}.metric .num{font-size:24px}.split{flex-direction:column}.funnel{grid-template-columns:repeat(2,1fr)}.wordmark{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="head">
+  <div class="wordmark">frasha<svg class="spark" viewBox="0 0 24 24"><path d="M12 2c.6 5.5 4.5 9.4 10 10-5.5.6-9.4 4.5-10 10-.6-5.5-4.5-9.4-10-10 5.5-.6 9.4-4.5 10-10Z" fill="#FF5A1F"/></svg></div>
+  <div class="head-right">
+    <button class="pill" onclick="openTab('settings')"><span id="healthDot" class="dot"></span><span id="healthText">اتصال</span></button>
+    <button class="iconbtn" onclick="toggleTheme()" title="تغییر پوسته"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9c-5 0-9-4-9-9Z"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section id="dashboard" class="section active">
+  <div class="grid cards">
+    <div class="card metric"><div class="label">کل برندها</div><div id="mTotal" class="num orange">۰</div><div class="hint">در دیتابیس</div></div>
+    <div class="card metric"><div class="label">در صف بررسی</div><div id="mPending" class="num yellow">۰</div><div class="hint">کشف‌شده، هنوز بررسی نشده</div></div>
+    <div class="card metric"><div class="label">نیازمند پیگیری</div><div id="mFollow" class="num red">۰</div><div class="hint">۳ روز بی‌پاسخ</div></div>
+    <div class="card metric"><div class="label">جمع‌شده (دلار)</div><div id="mMoney" class="num green">۰</div><div class="hint">هدف اول: ۳۰۰</div></div>
+  </div>
+  <div class="grid two" style="margin-top:12px">
+    <div class="card"><h2>قیف فروش</h2><div id="funnel" class="funnel"></div></div>
+    <div class="card">
+      <h2>اقدام سریع</h2>
+      <button id="queueBtn" class="btn primary" style="width:100%" onclick="runQueue()">بررسی خودکار صف</button>
+      <p class="small muted">همه برندهای کشف‌شده را دسته‌ای ۱۰تایی بررسی می‌کند: فالوور، فعالیت، واتساپ، عمومی‌بودن؛ فقط قبول‌شده‌ها به هوش مصنوعی می‌روند.</p>
+      <div class="split">
+        <button class="btn" onclick="openTab('brands','needs_review')">صف تأیید دستی</button>
+        <button class="btn good" onclick="exportCsv()">خروجی اکسل</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="discover" class="section">
+  <div class="grid two">
+    <div class="card">
+      <h2>کشف و بررسی خودکار</h2>
+      <div class="split">
+        <div class="field"><label>کشور یا شهر</label><input id="dCountry" placeholder="Turkey"></div>
+        <div class="field"><label>حوزه محصول</label><input id="dNiche" placeholder="handmade candles"></div>
+      </div>
+      <div class="field"><label>عبارت‌های جست‌وجو (هر خط یکی، حداکثر ۵). خالی بگذاری خودش می‌سازد</label><textarea id="dQueries" dir="ltr" placeholder="handmade candles turkey&#10;soy candle istanbul"></textarea></div>
+      <div class="split">
+        <div class="field"><label>تعداد برای هر عبارت</label><select id="dLimit"><option>10</option><option selected>20</option><option>30</option></select></div>
+        <div class="field"><label>بعد از کشف</label><select id="dAuto"><option value="1" selected>خودکار بررسی و تحلیل کن</option><option value="0">فقط ذخیره کن</option></select></div>
+      </div>
+      <button id="discoverBtn" class="btn primary" style="width:100%" onclick="discover()">شروع کشف</button>
+    </div>
+    <div class="card">
+      <h2>پیشرفت</h2>
+      <div class="progress"><i id="bar"></i></div>
+      <div style="height:10px"></div>
+      <div id="runLog" class="log">هنوز کاری شروع نشده.</div>
+    </div>
+  </div>
+</section>
+
+<section id="brands" class="section">
+  <div class="card">
+    <div class="split">
+      <input id="q" placeholder="جست‌وجو در برندها">
+      <select id="statusFilter" onchange="loadBrands()"><option value="all">همه وضعیت‌ها</option></select>
+    </div>
+    <div class="row between" style="margin-top:8px"><span id="brandCount" class="small muted"></span><button class="btn sm" onclick="loadBrands()">تازه‌سازی</button></div>
+  </div>
+  <div id="brandList" class="list" style="margin-top:12px"></div>
+</section>
+
+<section id="factory" class="section">
+  <div class="grid two">
+    <div class="card">
+      <h2>کارخانه نمونه</h2>
+      <div class="field"><label>نام کاربری برند</label><input id="fUsername" dir="ltr"></div>
+      <div class="field"><label>لینک عکس محصول (روی زمینه ساده)</label><input id="fProduct" dir="ltr"></div>
+      <div class="field"><label>لینک عکس مرجع (پینترست)</label><input id="fRef" dir="ltr"></div>
+      <div class="field"><label>محصول / سبک</label><input id="fProductType" placeholder="candle, luxury minimal"></div>
+      <div class="split">
+        <button id="pBtn" class="btn primary" onclick="makePrompts()">ساخت دو پرامپت</button>
+        <button id="mBtn" class="btn" onclick="makeMessage()">ساخت پیام اول</button>
+      </div>
+      <div style="height:8px"></div>
+      <div class="field"><label>مکالمه تا الان (برای ساخت پاسخ)</label><textarea id="fConv" placeholder="Brand: How much is it?"></textarea></div>
+      <button id="rBtn" class="btn" style="width:100%" onclick="makeReply()">ساخت پاسخ بعدی</button>
+    </div>
+    <div class="card">
+      <h2>خروجی</h2>
+      <div id="factoryOut" class="list"><div class="empty">خروجی اینجا می‌آید. روی هر متن بزن تا کپی شود.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="settings" class="section">
+  <div class="grid two">
+    <div class="card">
+      <h2>اتصال</h2>
+      <div class="field"><label>نشانی واسط</label><input id="apiUrl" dir="ltr"></div>
+      <div class="field"><label>رمز داخلی فرشا</label><input id="appKey" type="password" dir="ltr"></div>
+      <div class="split"><button class="btn primary" onclick="saveLocal()">ذخیره روی این گوشی</button><button class="btn" onclick="checkHealth()">آزمایش اتصال</button></div>
+      <p class="small muted">رمز فقط در مرورگر همین دستگاه ذخیره می‌شود.</p>
+      <h2 style="margin-top:14px">معیارها</h2>
+      <div class="split">
+        <div class="field"><label>سقف دنبال‌کننده</label><input id="sFollowers" type="number" value="50000"></div>
+        <div class="field"><label>حداکثر روز از آخرین پست</label><input id="sDays" type="number" value="45"></div>
+      </div>
+      <button class="btn" style="width:100%" onclick="saveLocal()">ذخیره معیارها</button>
+    </div>
+    <div class="card"><h2>وضعیت سیستم</h2><div id="healthBox" class="mono">هنوز بررسی نشده.</div></div>
+  </div>
+</section>
+</main>
+</div>
+
+<nav class="bottom"><div class="bottom-inner">
+  <button class="nav active" data-tab="dashboard" onclick="openTab('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg><span>داشبورد</span></button>
+  <button class="nav" data-tab="brands" onclick="openTab('brands')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>برندها</span></button>
+  <button class="nav center" data-tab="discover" onclick="openTab('discover')"><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span>کشف</span></button>
+  <button class="nav" data-tab="factory" onclick="openTab('factory')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c.5 4.5 4 8 8.5 8.5C16 12 12.5 15.5 12 20c-.5-4.5-4-8-8.5-8.5C8 11 11.5 7.5 12 3Z"/></svg><span>کارخانه</span></button>
+  <button class="nav" data-tab="settings" onclick="openTab('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>تنظیمات</span></button>
+</div></nav>
+<div id="toast" class="toast"></div>
+
+<script>
+const API_DEFAULT="https://frasha-api.frashadriveuse.workers.dev";
+const L={discovered:"کشف‌شده",inspected:"بررسی‌شده",needs_review:"بررسی دستی",rejected:"ردشده",approved:"تأییدشده",sampling:"نمونه‌سازی",ready:"آماده ارسال",contacted:"پیام داده‌شده",replied:"پاسخ داده",customer:"مشتری",archived:"بایگانی"};
+const FUNNEL=["discovered","needs_review","approved","sampling","ready","contacted","replied","customer"];
+let brands=[],busy=false;
+const $=id=>document.getElementById(id);
+const fa=n=>new Intl.NumberFormat("fa-IR").format(Number(n||0));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t.tm);t.tm=setTimeout(()=>t.classList.remove("show"),3200)}
+const apiBase=()=>(localStorage.frasha_api_url||API_DEFAULT).replace(/\/+$/,"");
+const key=()=>localStorage.frasha_app_key||"";
+const cfg=()=>({maxFollowers:Number(localStorage.frasha_followers)||50000,maxDays:Number(localStorage.frasha_days)||45});
+
+async function api(path,body,method){
+  const h={"Content-Type":"application/json"};if(key())h["x-frasha-key"]=key();
+  const r=await fetch(apiBase()+path,{method:method||(body?"POST":"GET"),headers:h,body:body?JSON.stringify(body):undefined});
+  const t=await r.text();let d;try{d=JSON.parse(t)}catch{throw new Error(t.slice(0,200)||"پاسخ قابل خواندن نیست")}
+  if(!r.ok||d.ok===false)throw new Error(d.message||d.error||"خطا");return d;
+}
+function setBusy(btn,on,label){btn.disabled=on;btn.innerHTML=on?'<span class="loader"></span> در حال انجام':label}
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}toast("کپی شد: "+t.slice(0,40))}
+
+/* theme */
+function applyTheme(t){document.documentElement.dataset.theme=t;localStorage.frasha_theme=t;document.querySelector('meta[name=theme-color]').content=t==="dark"?"#0e0e10":"#F4F1EA";
+  $("themeIcon").innerHTML=t==="dark"?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M12 3a9 9 0 1 0 9 9c-5 0-9-4-9-9Z"/>'}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark")}
+
+function openTab(n,status){
+  document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===n));
+  document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.tab===n));
+  window.scrollTo(0,0);
+  if(n==="dashboard")loadStats();
+  if(n==="brands"){if(status)$("statusFilter").value=status;loadBrands()}
+}
+function saveLocal(){
+  localStorage.frasha_api_url=$("apiUrl").value.trim()||API_DEFAULT;localStorage.frasha_app_key=$("appKey").value.trim();
+  localStorage.frasha_followers=$("sFollowers").value;localStorage.frasha_days=$("sDays").value;toast("ذخیره شد");checkHealth();
+}
+async function checkHealth(){
+  try{const d=await api("/health");$("healthDot").className="dot ok";$("healthText").textContent="وصل، نسخه "+d.version;$("healthBox").textContent=JSON.stringify(d,null,2);
+    const s=$("statusFilter");if(s.options.length===1)(d.statuses||[]).forEach(st=>{const o=document.createElement("option");o.value=st;o.textContent=L[st]||st;s.appendChild(o)});
+    loadStats();}
+  catch(e){$("healthDot").className="dot bad";$("healthText").textContent="قطع";$("healthBox").textContent=e.message;toast("اتصال نشد: "+e.message)}
+}
+async function loadStats(){
+  try{const d=await api("/stats");$("mTotal").textContent=fa(d.total);$("mPending").textContent=fa(d.pending_pipeline);$("mFollow").textContent=fa(d.needs_follow_up);$("mMoney").textContent=fa(d.collected_total);
+    $("funnel").innerHTML=FUNNEL.map(k=>`<div class="stage" onclick="openTab('brands','${k}')"><b>${fa(d.by_status[k]||0)}</b><span>${L[k]}</span></div>`).join("");
+    $("queueBtn").textContent="بررسی خودکار صف ("+fa(d.pending_pipeline)+")";}catch(e){}
+}
+
+/* run log */
+function logLine(t,cls){const b=$("runLog");if(b.dataset.fresh!=="1"){b.innerHTML="";b.dataset.fresh="1"}const d=document.createElement("div");if(cls)d.className=cls;d.textContent=t;b.appendChild(d);b.scrollTop=b.scrollHeight}
+function resetLog(){$("runLog").dataset.fresh="0";$("runLog").textContent="";$("bar").style.width="0%"}
+function bar(p){$("bar").style.width=Math.round(p)+"%"}
+
+/* discover + auto pipeline */
+async function discover(){
+  if(busy)return toast("یک عملیات در حال اجراست");
+  const btn=$("discoverBtn");
+  let queries=$("dQueries").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  const country=$("dCountry").value.trim(),niche=$("dNiche").value.trim();
+  if(!queries.length){
+    if(!niche)return toast("حوزه محصول یا حداقل یک عبارت بنویس");
+    queries=[`${niche} ${country}`.trim(),`${niche} shop ${country}`.trim(),`handmade ${niche} ${country}`.trim()];
+  }
+  busy=true;setBusy(btn,true,"شروع کشف");resetLog();
+  try{
+    logLine("۱) جست‌وجو در اینستاگرام با "+fa(queries.length)+" عبارت...");bar(5);
+    const d=await api("/discover",{queries:queries.slice(0,5),limit:Number($("dLimit").value),country,niche});
+    (d.runs||[]).forEach(r=>logLine((r.ok?"✓ ":"✗ ")+r.query+(r.ok?": "+fa(r.raw_results)+" نتیجه":": "+r.error),r.ok?"":"red"));
+    logLine("پیدا شد "+fa(d.count)+"، جدید "+fa(d.saved)+"، تکراری "+fa(d.already_known));bar(25);
+    if($("dAuto").value==="1"&&d.new_usernames&&d.new_usernames.length)await runPipeline(d.new_usernames,25);
+    else bar(100);
+    logLine("تمام شد.");toast("کشف تمام شد");loadStats();
+  }catch(e){logLine("خطا: "+e.message,"red");toast(e.message)}
+  finally{busy=false;setBusy(btn,false,"شروع کشف")}
+}
+async function runPipeline(usernames,startPct){
+  const c=cfg();const chunks=[];for(let i=0;i<usernames.length;i+=10)chunks.push(usernames.slice(i,i+10));
+  let pass=0,rev=0,rej=0,an=0;
+  for(let i=0;i<chunks.length;i++){
+    logLine("۲) بررسی دسته "+fa(i+1)+" از "+fa(chunks.length)+" ("+fa(chunks[i].length)+" برند)...");
+    try{
+      const r=await api("/pipeline",{usernames:chunks[i],maxFollowers:c.maxFollowers,maxDays:c.maxDays,analyze:true});
+      pass+=r.passed;rev+=r.review;rej+=r.rejected;an+=r.analyzed;
+      (r.results||[]).forEach(x=>{
+        const tag=x.decision==="pass"?"✓":x.decision==="fail"?"✗":"?";
+        const extra=x.analyzed?" | هوش مصنوعی "+fa(x.style_score)+"/۱۰":x.analyze_error?" | تحلیل ناموفق":"";
+        logLine(tag+" @"+x.username+(x.error?" | "+x.error:extra),x.decision==="fail"?"muted":x.decision==="pass"?"green":"yellow");
+      });
+      (r.errors||[]).filter(e=>e.stage!=="analyze").forEach(e=>logLine("خطای "+e.stage+": "+e.error,"red"));
+    }catch(e){logLine("خطای دسته: "+e.message,"red")}
+    bar(startPct+((i+1)/chunks.length)*(100-startPct));
+  }
+  logLine("نتیجه: قبول "+fa(pass)+"، بررسی دستی "+fa(rev)+"، رد "+fa(rej)+"، تحلیل‌شده "+fa(an),"orange");
+}
+async function runQueue(){
+  if(busy)return toast("یک عملیات در حال اجراست");
+  busy=true;const b=$("queueBtn");setBusy(b,true,"بررسی خودکار صف");openTab("discover");resetLog();
+  try{
+    let rounds=0;
+    while(rounds<6){
+      const d=await api("/brands?status=discovered&limit=10");
+      const names=(d.brands||[]).map(x=>x.username);
+      if(!names.length){logLine(rounds?"صف خالی شد.":"برندی در صف نیست.");break}
+      await runPipeline(names,Math.min(90,rounds*15));rounds++;
+    }
+    bar(100);toast("بررسی صف تمام شد");loadStats();
+  }catch(e){logLine("خطا: "+e.message,"red")}
+  finally{busy=false;setBusy(b,false,"بررسی خودکار صف")}
+}
+
+/* brands */
+async function loadBrands(){
+  try{const st=$("statusFilter").value,q=$("q").value;
+    const d=await api(`/brands?status=${encodeURIComponent(st)}&q=${encodeURIComponent(q)}&limit=200`);
+    brands=d.brands||[];$("brandCount").textContent=fa(brands.length)+" برند";render();}
+  catch(e){$("brandList").innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+}
+$("q").addEventListener("input",()=>{clearTimeout(window.qt);window.qt=setTimeout(loadBrands,400)});
+
+function checkRows(b){
+  const c=b.checks&&typeof b.checks==="object"?b.checks:null;
+  if(!c)return `<div class="chk unknown"><i>?</i><div><b>هنوز بررسی نشده</b><div class="t">دکمه بررسی را بزن یا بررسی خودکار صف را اجرا کن</div></div></div>`;
+  const ic={pass:"✓",fail:"✗",unknown:"?"};
+  let h=Object.values(c).map(x=>`<div class="chk ${x.status}"><i>${ic[x.status]||"?"}</i><div><b>${esc(x.label)}</b><div class="t">${esc(x.text)}</div></div></div>`).join("");
+  if(b.style_score)h+=`<div class="chk ai"><i>AI</i><div><b>امتیاز سبک ${fa(b.style_score)} از ۱۰ ${b.product_type?"· "+esc(b.product_type):""}</b><div class="t">${esc(b.ai_reason||"")}${b.recommended_action?" (پیشنهاد: "+esc({approve:"تأیید",reject:"رد",manual_review:"بررسی دستی"}[b.recommended_action]||b.recommended_action)+")":""}</div></div></div>`;
+  else if(b.auto_decision==="pass")h+=`<div class="chk unknown"><i>AI</i><div><b>تحلیل هوش مصنوعی انجام نشده</b><div class="t">دکمه تحلیل را بزن</div></div></div>`;
+  return h;
+}
+function render(){
+  const box=$("brandList");
+  if(!brands.length){box.innerHTML='<div class="empty">برندی در این وضعیت نیست.</div>';return}
+  box.innerHTML=brands.map(b=>{
+    const u=esc(b.username);
+    const opts=Object.keys(L).map(k=>`<option value="${k}" ${b.status===k?"selected":""}>${L[k]}</option>`).join("");
+    const inspected=(b.inspect_count||0)>0;
+    return `<div class="bcard" id="b-${u}">
+      <div class="bhead">
+        ${b.profile_pic?`<img class="avatar" src="${esc(b.profile_pic)}" alt="" onerror="this.outerHTML='<div class=avatar>${u[0]}</div>'">`:`<div class="avatar">${u[0]}</div>`}
+        <div>
+          <span class="uname" onclick="copyText('${u}')">@${u}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span>
+          <div class="small muted" style="margin-top:4px">${esc(b.full_name||"")}${b.category?" · "+esc(b.category):""}${b.followers?" · "+fa(b.followers)+" دنبال‌کننده":""}</div>
+        </div>
+        <span class="tag o">${L[b.status]||esc(b.status)}</span>
+      </div>
+      <div class="checks">${checkRows(b)}</div>
+      ${b.last_error?`<div class="err">${esc(b.last_error)}</div>`:""}
+      <div class="actions">
+        <a class="btn sm" target="_blank" rel="noopener" href="${esc(b.instagram_url||"https://www.instagram.com/"+u+"/")}">اینستاگرام</a>
+        ${b.whatsapp_number?`<a class="btn sm good" target="_blank" rel="noopener" href="https://wa.me/${esc(String(b.whatsapp_number).replace(/[^0-9]/g,""))}">واتساپ</a>`:""}
+        <button class="btn sm" onclick="inspectOne('${u}')">${inspected?"بررسی مجدد":"بررسی"}</button>
+        <button class="btn sm" onclick="analyzeOne('${u}')">${b.style_score?"تحلیل مجدد":"تحلیل"}</button>
+        ${b.status==="needs_review"||b.status==="inspected"?`<button class="btn sm good" onclick="setStatus('${u}','approved')">تأیید</button><button class="btn sm danger" onclick="setStatus('${u}','rejected')">رد</button>`:""}
+        ${["approved","sampling"].includes(b.status)?`<button class="btn sm good" onclick="toFactory('${u}')">نمونه</button>`:""}
+        ${b.status==="ready"?`<button class="btn sm warn" onclick="setStatus('${u}','contacted')">پیام دادم</button>`:""}
+        ${b.status==="contacted"?`<button class="btn sm good" onclick="setStatus('${u}','replied')">پاسخ داد</button>`:""}
+        <select onchange="setStatus('${u}',this.value)">${opts}</select>
+      </div>
+    </div>`}).join("");
+}
+async function inspectOne(u){
+  if(busy)return toast("یک عملیات در حال اجراست");busy=true;toast("در حال بررسی @"+u);
+  try{const c=cfg();const r=await api("/pipeline",{usernames:[u],maxFollowers:c.maxFollowers,maxDays:c.maxDays,analyze:true});
+    const x=(r.results||[])[0];toast(x&&x.ok?"بررسی شد: "+({pass:"قبول",fail:"رد",review:"بررسی دستی"}[x.decision]||x.decision):"بررسی ناموفق: "+(x&&x.error||""));
+    await loadBrands();loadStats();}
+  catch(e){toast(e.message)}finally{busy=false}
+}
+async function analyzeOne(u){
+  if(busy)return toast("یک عملیات در حال اجراست");busy=true;toast("در حال تحلیل @"+u);
+  try{const r=await api("/analyze",{username:u,save:true});toast("امتیاز "+fa(r.analysis?r.analysis.style_score:0)+" از ۱۰ با "+r.model);await loadBrands();loadStats()}
+  catch(e){toast(e.message)}finally{busy=false}
+}
+async function setStatus(u,s){try{await api("/brands/status",{username:u,status:s});toast("وضعیت: "+L[s]);loadBrands();loadStats()}catch(e){toast(e.message)}}
+function toFactory(u){const b=brands.find(x=>x.username===u);openTab("factory");$("fUsername").value=u;
+  if(b){$("fProductType").value=b.product_type||b.category||"";$("fProduct").value=b.product_image||(b.recent_images&&b.recent_images[0])||"";$("fRef").value=b.reference_image||"";$("fConv").value=b.conversation||""}}
+
+/* factory */
+function outBlocks(items){$("factoryOut").innerHTML=items.map(x=>`<div class="card" style="padding:12px;cursor:pointer" onclick="copyText(this.dataset.t)" data-t="${esc(x.text)}"><div class="small muted" style="margin-bottom:6px">${esc(x.label)} · لمس برای کپی</div><div dir="${/[\u0600-\u06FF]/.test(x.text)?"rtl":"ltr"}" style="line-height:1.8;font-size:13px;white-space:pre-wrap">${esc(x.text)}</div></div>`).join("")}
+async function makePrompts(){
+  const u=$("fUsername").value.trim();if(!u)return toast("نام کاربری را وارد کن");
+  const btn=$("pBtn");setBusy(btn,true,"ساخت دو پرامپت");
+  try{const d=await api("/generate",{kind:"image_prompts",username:u,product:$("fProductType").value,images:[$("fProduct").value.trim(),$("fRef").value.trim()].filter(Boolean),save:true});
+    const r=d.result||{};outBlocks([{label:"پرامپت ۱ · "+(r.angle_1||""),text:r.prompt_1||d.raw||""},{label:"پرامپت ۲ · "+(r.angle_2||""),text:r.prompt_2||""}]);toast("ساخته شد با "+d.model)}
+  catch(e){toast(e.message)}finally{setBusy(btn,false,"ساخت دو پرامپت")}
+}
+async function makeMessage(){
+  const u=$("fUsername").value.trim();if(!u)return toast("نام کاربری را وارد کن");
+  const btn=$("mBtn");setBusy(btn,true,"ساخت پیام اول");
+  try{const d=await api("/generate",{kind:"first_message",username:u,save:true});const r=d.result||{};
+    outBlocks([{label:"پیام اول",text:r.message||d.raw||""},{label:"پیگیری بعد از ۳ روز",text:r.follow_up_after_3_days||""}]);toast("ساخته شد با "+d.model)}
+  catch(e){toast(e.message)}finally{setBusy(btn,false,"ساخت پیام اول")}
+}
+async function makeReply(){
+  const u=$("fUsername").value.trim(),conv=$("fConv").value.trim();if(!u||!conv)return toast("نام کاربری و مکالمه لازم است");
+  const btn=$("rBtn");setBusy(btn,true,"ساخت پاسخ بعدی");
+  try{const d=await api("/generate",{kind:"reply",username:u,conversation:conv,save:true});outBlocks([{label:"پاسخ پیشنهادی",text:d.text||""}]);$("fConv").value=conv+"\n\nFrasha: "+d.text}
+  catch(e){toast(e.message)}finally{setBusy(btn,false,"ساخت پاسخ بعدی")}
+}
+async function exportCsv(){
+  try{const h={};if(key())h["x-frasha-key"]=key();const r=await fetch(apiBase()+"/export",{headers:h});if(!r.ok)throw new Error("خروجی گرفته نشد");
+    const blob=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="frasha-brands.csv";a.click();toast("فایل دانلود شد")}
+  catch(e){toast(e.message)}
+}
+
+/* install manifest */
+(function(){
+  const icon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#F4F1EA"/><text x="150" y="360" font-family="Arial Black,Arial" font-weight="900" font-size="300" fill="#111418">f</text><path d="M372 120c6 55 45 94 100 100-55 6-94 45-100 100-6-55-45-94-100-100 55-6 94-45 100-100Z" fill="#FF5A1F"/></svg>';
+  const m={name:"frasha",short_name:"frasha",start_url:location.pathname,display:"standalone",background_color:"#0e0e10",theme_color:"#0e0e10",icons:[{src:"data:image/svg+xml;base64,"+btoa(unescape(encodeURIComponent(icon))),sizes:"512x512",type:"image/svg+xml",purpose:"any"}]};
+  const l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/json"}));document.head.appendChild(l);
+})();
+
+(function init(){
+  applyTheme(localStorage.frasha_theme||"dark");
+  $("apiUrl").value=localStorage.frasha_api_url||API_DEFAULT;$("appKey").value=localStorage.frasha_app_key||"";
+  $("sFollowers").value=cfg().maxFollowers;$("sDays").value=cfg().maxDays;
+  checkHealth();
+})();
+</script>
+</body>
+</html>
