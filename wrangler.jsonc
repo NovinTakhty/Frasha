@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "frasha-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "keep_vars": true
+}
