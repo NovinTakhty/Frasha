@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Frasha Command Center</title>
+  <meta name="theme-color" content="#07151f">
+  <style>
+    :root{
+      --bg:#07151f;--bg2:#0b1d2a;--card:#102636cc;--card2:#132d3fcc;--line:#25475a;
+      --text:#eef7f8;--muted:#9db6c4;--soft:#d7e8ee;--cyan:#42e6d2;--green:#49d17d;
+      --yellow:#f5c84b;--red:#ff6473;--purple:#9b7cff;--blue:#63a8ff;--shadow:0 18px 50px #0008;
+      --r:22px;--r2:14px;font-family:Vazirmatn,Tahoma,Arial,sans-serif;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:
+      radial-gradient(800px 500px at 20% -10%,#1f5b6c55,transparent 70%),
+      radial-gradient(600px 420px at 90% 10%,#5c3be744,transparent 70%),
+      linear-gradient(180deg,var(--bg),#061019 80%);color:var(--text);min-height:100vh}
+    button,input,textarea,select{font:inherit}button{border:0;cursor:pointer}a{color:inherit;text-decoration:none}
+    .app{max-width:1180px;margin:0 auto;padding:18px 14px 96px}.top{position:sticky;top:0;z-index:20;
+      backdrop-filter:blur(18px);background:linear-gradient(180deg,#07151ff2,#07151fc8 80%,transparent);
+      margin:0 -14px;padding:12px 14px 10px;border-bottom:1px solid #ffffff10}
+    .bar{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:16px;background:
+      linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;box-shadow:0 12px 34px #42e6d244}
+    .logo svg{width:26px;height:26px}.brand{flex:1}.brand h1{font-size:18px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);
+      background:#0d2230;border-radius:999px;color:var(--soft);font-size:12px;white-space:nowrap}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 18px currentColor}.dot.ok{background:var(--green)}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:12px 1px 2px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+    .tab{flex:0 0 auto;border:1px solid var(--line);background:#0c202e;color:var(--muted);padding:10px 12px;border-radius:999px;font-size:13px}
+    .tab.active{background:linear-gradient(135deg,#18384a,#173044);color:var(--text);border-color:#42e6d266;box-shadow:0 8px 25px #0005}
+    .section{display:none;animation:fade .18s ease}.section.active{display:block}@keyframes fade{from{opacity:.55;transform:translateY(4px)}to{opacity:1}}
+    .grid{display:grid;gap:12px}.cards{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1.05fr .95fr}
+    .card{background:linear-gradient(180deg,var(--card),#0b1d2acc);border:1px solid #ffffff13;border-radius:var(--r);
+      padding:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}.card:before{content:"";position:absolute;inset:0;
+      background:linear-gradient(135deg,#fff2,transparent 35%);pointer-events:none;opacity:.3}.card>*{position:relative}
+    .metric{min-height:104px}.metric .label{color:var(--muted);font-size:12px}.metric .num{font-size:30px;font-weight:800;margin:10px 0 4px}
+    .metric .hint{font-size:12px;color:var(--muted)}.cyan{color:var(--cyan)}.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}.purple{color:var(--purple)}
+    h2{font-size:18px;margin:2px 0 12px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}
+    .field{display:grid;gap:6px;margin-bottom:10px}.field label{font-size:12px;color:var(--muted)}input,textarea,select{
+      width:100%;background:#071923;border:1px solid var(--line);color:var(--text);border-radius:15px;padding:12px;outline:0}
+    textarea{min-height:92px;resize:vertical;line-height:1.8}input:focus,textarea:focus,select:focus{border-color:#42e6d2aa;box-shadow:0 0 0 4px #42e6d21a}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:15px;
+      background:#173144;color:var(--text);border:1px solid #ffffff18;min-height:44px}.btn:hover{filter:brightness(1.08)}
+    .btn.primary{background:linear-gradient(135deg,#21c7b8,#7657ff);color:#fff;font-weight:800;box-shadow:0 14px 34px #42e6d233}
+    .btn.good{background:#123a2a;border-color:#49d17d66}.btn.warn{background:#392f14;border-color:#f5c84b66}.btn.danger{background:#3a1722;border-color:#ff647366}
+    .btn.ghost{background:transparent}.btn:disabled{opacity:.5;cursor:not-allowed}.btn svg{width:18px;height:18px;flex:none}
+    .split{display:flex;gap:8px}.split>*{flex:1}.status-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+    .status{background:#081b26;border:1px solid var(--line);border-radius:16px;padding:10px}.status b{display:block;font-size:20px;margin-bottom:4px}.status span{font-size:11px;color:var(--muted)}
+    .list{display:grid;gap:10px}.brand-card{display:grid;grid-template-columns:52px 1fr;gap:10px;background:#0b1e2b;border:1px solid #ffffff12;border-radius:18px;padding:10px}
+    .avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#244b5d,#182b3b);object-fit:cover;display:grid;place-items:center;color:var(--cyan);font-weight:800}
+    .brand-card h3{margin:0 0 4px}.badges{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}.badge{font-size:11px;padding:5px 8px;border-radius:999px;background:#102a3a;border:1px solid #ffffff12;color:var(--muted)}
+    .badge.ok{color:var(--green);border-color:#49d17d55}.badge.no{color:var(--red);border-color:#ff647355}.badge.ai{color:var(--purple);border-color:#9b7cff55}
+    .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.actions .btn{padding:8px 10px;min-height:36px;border-radius:12px;font-size:12px}
+    .toast{position:fixed;right:14px;left:14px;bottom:78px;z-index:50;background:#102636;border:1px solid #42e6d255;border-radius:18px;
+      padding:12px 14px;box-shadow:var(--shadow);display:none}.toast.show{display:block}.loader{width:18px;height:18px;border:2px solid #fff4;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+    .bottom{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#07151ff0;backdrop-filter:blur(18px);border-top:1px solid #ffffff12}
+    .bottom-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+    .nav{display:grid;place-items:center;gap:4px;color:var(--muted);font-size:10px;padding:7px 2px;border-radius:14px}.nav svg{width:20px;height:20px}.nav.active{color:var(--cyan);background:#102636}
+    .mono{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:pre-wrap;background:#06151f;border:1px solid var(--line);border-radius:14px;padding:10px;overflow:auto}
+    .empty{text-align:center;color:var(--muted);padding:28px 10px;border:1px dashed var(--line);border-radius:18px;background:#081b2680}
+    @media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.status-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:430px){.app{padding:12px 10px 94px}.top{margin:0 -10px;padding-left:10px;padding-right:10px}.cards{grid-template-columns:repeat(2,1fr)}.metric .num{font-size:25px}.card{padding:12px}.brand h1{font-size:16px}.pill{padding:7px 9px}.split{flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="bar">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 12 3l8 14.5H4Z" stroke="white" stroke-width="2" stroke-linejoin="round"/><path d="M9 15h6M11 11h2" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="brand"><h1>مرکز فرمان فرشا</h1><p>کشف، بررسی، نمونه‌سازی و فروش تصاویر محصول</p></div>
+      <button class="pill" onclick="openTab('settings')"><span id="healthDot" class="dot"></span><span id="healthText">بررسی اتصال</span></button>
+    </div>
+    <nav class="tabs" id="topTabs">
+      <button class="tab active" data-tab="dashboard" onclick="openTab('dashboard')">داشبورد</button>
+      <button class="tab" data-tab="discover" onclick="openTab('discover')">کشف برند</button>
+      <button class="tab" data-tab="brands" onclick="openTab('brands')">برندها</button>
+      <button class="tab" data-tab="factory" onclick="openTab('factory')">کارخانه نمونه</button>
+      <button class="tab" data-tab="settings" onclick="openTab('settings')">تنظیمات</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="dashboard" class="section active">
+      <div class="grid cards">
+        <div class="card metric"><div class="label">کل برندها</div><div id="mTotal" class="num cyan">۰</div><div class="hint">ذخیره‌شده در دیتابیس</div></div>
+        <div class="card metric"><div class="label">نیازمند پیگیری</div><div id="mFollow" class="num yellow">۰</div><div class="hint">پیام داده‌شده و بی‌پاسخ</div></div>
+        <div class="card metric"><div class="label">مشتری‌ها</div><div id="mCustomers" class="num green">۰</div><div class="hint">وضعیت مشتری</div></div>
+        <div class="card metric"><div class="label">مبلغ جمع‌شده</div><div id="mMoney" class="num purple">۰</div><div class="hint">دلار، اگر ثبت شده باشد</div></div>
+      </div>
+      <div class="grid two" style="margin-top:12px">
+        <div class="card">
+          <h2>قیف فروش</h2>
+          <div id="statusGrid" class="status-grid"></div>
+        </div>
+        <div class="card">
+          <h2>اقدام سریع</h2>
+          <div class="split">
+            <button class="btn primary" onclick="openTab('discover')">شروع کشف برند</button>
+            <button class="btn" onclick="loadBrands()">تازه‌سازی لیست</button>
+          </div>
+          <div style="height:10px"></div>
+          <button class="btn good" style="width:100%" onclick="window.open(apiBase()+'/export','_blank')">دانلود خروجی اکسل</button>
+          <p class="small muted">خروجی به‌شکل فایل CSV دانلود می‌شود و داخل اکسل باز می‌شود.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="discover" class="section">
+      <div class="grid two">
+        <div class="card">
+          <h2>کشف برند با اپیفای</h2>
+          <div class="field"><label>کشور یا شهر</label><input id="dCountry" placeholder="مثلاً Turkey یا Istanbul"></div>
+          <div class="field"><label>حوزه محصول</label><input id="dNiche" placeholder="مثلاً handmade candles یا skincare"></div>
+          <div class="field"><label>عبارت‌های جست‌وجو، هر خط یک عبارت</label><textarea id="dQueries" placeholder="handmade candles turkey&#10;soy candle istanbul"></textarea></div>
+          <div class="split">
+            <div class="field"><label>تعداد برای هر عبارت</label><select id="dLimit"><option>10</option><option selected>20</option><option>30</option></select></div>
+            <div class="field"><label>مدل تحلیل</label><select id="modelSelect"></select></div>
+          </div>
+          <button id="discoverBtn" class="btn primary" style="width:100%" onclick="discover()">کشف و ذخیره نامزدها</button>
+        </div>
+        <div class="card">
+          <h2>نتیجه کشف</h2>
+          <div id="discoverResult" class="empty">هنوز جست‌وجویی انجام نشده.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brands" class="section">
+      <div class="card">
+        <div class="row wrap" style="justify-content:space-between">
+          <h2 style="margin:0">برندها</h2>
+          <button class="btn" onclick="loadBrands()">تازه‌سازی</button>
+        </div>
+        <div class="split" style="margin-top:12px">
+          <input id="q" placeholder="جست‌وجو در برندها">
+          <select id="statusFilter" onchange="loadBrands()">
+            <option value="all">همه وضعیت‌ها</option>
+          </select>
+        </div>
+      </div>
+      <div id="brandList" class="list" style="margin-top:12px"></div>
+    </section>
+
+    <section id="factory" class="section">
+      <div class="grid two">
+        <div class="card">
+          <h2>ساخت پرامپت و پیام</h2>
+          <div class="field"><label>نام کاربری برند</label><input id="fUsername" placeholder="مثلاً brandname"></div>
+          <div class="field"><label>لینک عکس محصول</label><input id="fProduct" placeholder="آدرس تصویر محصول روی زمینه ساده"></div>
+          <div class="field"><label>لینک عکس مرجع</label><input id="fRef" placeholder="آدرس تصویر مرجع از پینترست یا جای دیگر"></div>
+          <div class="field"><label>محصول / سبک</label><input id="fProductType" placeholder="مثلاً candle یا luxury skincare"></div>
+          <div class="split">
+            <button class="btn primary" onclick="makePrompts()">ساخت دو پرامپت</button>
+            <button class="btn good" onclick="makeMessage()">ساخت پیام اول</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>خروجی</h2>
+          <div id="factoryOut" class="mono">خروجی اینجا نمایش داده می‌شود.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="section">
+      <div class="grid two">
+        <div class="card">
+          <h2>اتصال واسط</h2>
+          <div class="field"><label>نشانی واسط</label><input id="apiUrl" dir="ltr"></div>
+          <div class="field"><label>رمز داخلی فرشا</label><input id="appKey" type="password" dir="ltr" placeholder="APP_KEY"></div>
+          <div class="split">
+            <button class="btn primary" onclick="saveLocalSettings()">ذخیره روی همین گوشی</button>
+            <button class="btn" onclick="checkHealth()">آزمایش اتصال</button>
+          </div>
+          <p class="small muted">رمز فقط در مرورگر همین دستگاه ذخیره می‌شود و داخل گیت‌هاب نمی‌رود.</p>
+        </div>
+        <div class="card">
+          <h2>وضعیت سیستم</h2>
+          <div id="healthBox" class="mono">هنوز بررسی نشده.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="bottom">
+  <div class="bottom-inner">
+    <button class="nav active" data-tab="dashboard" onclick="openTab('dashboard')"><svg viewBox="0 0 24 24" fill="none"><path d="M4 13h7V4H4v9Zm9 7h7V4h-7v16ZM4 20h7v-5H4v5Z" stroke="currentColor" stroke-width="2"/></svg><span>داشبورد</span></button>
+    <button class="nav" data-tab="discover" onclick="openTab('discover')"><svg viewBox="0 0 24 24" fill="none"><path d="m21 21-5-5M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>کشف</span></button>
+    <button class="nav" data-tab="brands" onclick="openTab('brands')"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>برندها</span></button>
+    <button class="nav" data-tab="factory" onclick="openTab('factory')"><svg viewBox="0 0 24 24" fill="none"><path d="M5 20V9l5 3V9l5 3V4h4v16H5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>کارخانه</span></button>
+    <button class="nav" data-tab="settings" onclick="openTab('settings')"><svg viewBox="0 0 24 24" fill="none"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="2"/><path d="M19 12a7 7 0 0 0-.1-1.1l2-1.5-2-3.4-2.4 1a7.2 7.2 0 0 0-1.9-1.1L14.3 3h-4.6l-.3 2.9A7.2 7.2 0 0 0 7.5 7l-2.4-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.1l-2 1.5 2 3.4 2.4-1c.6.5 1.2.9 1.9 1.1l.3 2.9h4.6l.3-2.9c.7-.3 1.3-.7 1.9-1.1l2.4 1 2-3.4-2-1.5c.1-.3.1-.7.1-1.1Z" stroke="currentColor" stroke-width="1.4"/></svg><span>تنظیمات</span></button>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+const API_DEFAULT="https://frasha-api.frashadriveuse.workers.dev";
+const STATUS_LABELS={discovered:"کشف‌شده",inspected:"بررسی‌شده",rejected:"ردشده",approved:"تأییدشده",sampling:"نمونه‌سازی",ready:"آماده ارسال",contacted:"پیام داده‌شده",replied:"پاسخ داده",customer:"مشتری",archived:"بایگانی"};
+let health=null,brands=[];
+
+function $(id){return document.getElementById(id)}
+function fa(n){return new Intl.NumberFormat("fa-IR").format(Number(n||0))}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
+function apiBase(){return ($("apiUrl")?.value||localStorage.frasha_api_url||API_DEFAULT).replace(/\/+$/,"")}
+function key(){return $("appKey")?.value||localStorage.frasha_app_key||""}
+async function api(path,opt={}){
+  const headers={"Content-Type":"application/json"};
+  if(key())headers["x-frasha-key"]=key();
+  const res=await fetch(apiBase()+path,{...opt,headers:{...headers,...(opt.headers||{})}});
+  const text=await res.text();let data;
+  try{data=JSON.parse(text)}catch{throw new Error(text||"پاسخ قابل خواندن نیست")}
+  if(!res.ok||data.ok===false)throw new Error(data.message||data.error||"خطا");
+  return data;
+}
+function setBusy(btn,yes,label){if(!btn)return;btn.disabled=yes;btn.innerHTML=yes?'<span class="loader"></span> در حال انجام...':label}
+
+function openTab(name){
+  document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===name));
+  document.querySelectorAll(".tab,.nav").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));
+  if(name==="dashboard")loadStats();
+  if(name==="brands")loadBrands();
+}
+
+function saveLocalSettings(){
+  localStorage.frasha_api_url=$("apiUrl").value.trim()||API_DEFAULT;
+  localStorage.frasha_app_key=$("appKey").value.trim();
+  toast("تنظیمات روی همین گوشی ذخیره شد");
+  checkHealth();
+}
+
+async function checkHealth(){
+  try{
+    const data=await api("/health",{method:"GET"});
+    health=data;$("healthDot").classList.add("ok");$("healthText").textContent="وصل است";
+    $("healthBox").textContent=JSON.stringify(data,null,2);
+    fillModels(data.allowed_models||[]);
+    fillStatuses(data.statuses||[]);
+    loadStats();
+  }catch(e){
+    $("healthDot").classList.remove("ok");$("healthText").textContent="قطع است";
+    $("healthBox").textContent=e.message;toast("اتصال برقرار نشد: "+e.message);
+  }
+}
+
+function fillModels(models){
+  const s=$("modelSelect"); if(!s||s.options.length)return;
+  (models.length?models:["gemini-2.5-flash"]).forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;s.appendChild(o)});
+}
+function fillStatuses(statuses){
+  const s=$("statusFilter"); if(!s||s.options.length>1)return;
+  statuses.forEach(st=>{const o=document.createElement("option");o.value=st;o.textContent=STATUS_LABELS[st]||st;s.appendChild(o)});
+}
+async function loadStats(){
+  try{
+    const data=await api("/stats",{method:"GET"});
+    $("mTotal").textContent=fa(data.total);$("mFollow").textContent=fa(data.needs_follow_up);
+    $("mCustomers").textContent=fa(data.by_status?.customer||0);$("mMoney").textContent=fa(data.collected_total||0);
+    const box=$("statusGrid");box.innerHTML="";
+    Object.entries(data.by_status||{}).forEach(([k,v])=>{box.insertAdjacentHTML("beforeend",`<div class="status"><b>${fa(v)}</b><span>${STATUS_LABELS[k]||k}</span></div>`)});
+  }catch(e){}
+}
+
+async function discover(){
+  const btn=$("discoverBtn");setBusy(btn,true,"کشف و ذخیره نامزدها");
+  try{
+    const queries=$("dQueries").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    if(!queries.length){
+      const country=$("dCountry").value.trim(), niche=$("dNiche").value.trim();
+      if(niche)queries.push(`${niche} ${country}`.trim());
+    }
+    const data=await api("/discover",{method:"POST",body:JSON.stringify({queries,limit:Number($("dLimit").value),country:$("dCountry").value,niche:$("dNiche").value,save:true})});
+    $("discoverResult").innerHTML=`<div class="row wrap"><span class="badge ok">${fa(data.count)} نامزد</span><span class="badge ok">${fa(data.saved)} ذخیره جدید</span><span class="badge">${fa(data.already_known)} تکراری</span></div><div style="height:10px"></div>`+
+      data.candidates.slice(0,25).map(c=>`<div class="brand-card"><div class="avatar">${(c.username||"?")[0]}</div><div><h3>@${c.username}</h3><div class="small muted">${c.full_name||""}</div></div></div>`).join("");
+    toast("کشف انجام شد");
+    loadStats();
+  }catch(e){toast(e.message);$("discoverResult").textContent=e.message}
+  finally{setBusy(btn,false,"کشف و ذخیره نامزدها")}
+}
+
+async function loadBrands(){
+  try{
+    const status=$("statusFilter")?.value||"all", q=$("q")?.value||"";
+    const data=await api(`/brands?status=${encodeURIComponent(status)}&q=${encodeURIComponent(q)}&limit=100`,{method:"GET"});
+    brands=data.brands||[];renderBrands(brands);
+  }catch(e){$("brandList").innerHTML=`<div class="empty">${e.message}</div>`}
+}
+$("q")?.addEventListener("input",()=>{clearTimeout(window.qTimer);window.qTimer=setTimeout(loadBrands,400)});
+
+function renderBrands(items){
+  const box=$("brandList");
+  if(!items.length){box.innerHTML='<div class="empty">هنوز برندی ذخیره نشده.</div>';return}
+  box.innerHTML=items.map(b=>`
+    <div class="brand-card">
+      ${b.profile_pic?`<img class="avatar" src="${b.profile_pic}" alt="">`:`<div class="avatar">${(b.username||"?")[0]}</div>`}
+      <div>
+        <div class="row" style="justify-content:space-between;align-items:start">
+          <div><h3>@${b.username}</h3><div class="small muted">${b.full_name||b.category||""}</div></div>
+          <span class="badge ai">${STATUS_LABELS[b.status]||b.status||"بدون وضعیت"}</span>
+        </div>
+        <div class="badges">
+          <span class="badge">${fa(b.followers)} دنبال‌کننده</span>
+          <span class="badge ${b.passes_auto_checks?'ok':'no'}">${b.passes_auto_checks?'معیارها اوکی':'نیازمند بررسی'}</span>
+          ${b.style_score?`<span class="badge ai">امتیاز ${fa(b.style_score)}/۱۰</span>`:""}
+          ${b.has_whatsapp||b.has_phone?'<span class="badge ok">تماس دارد</span>':'<span class="badge no">بدون تماس</span>'}
+        </div>
+        <div class="small muted">${b.ai_reason||b.bio||""}</div>
+        <div class="actions">
+          <button class="btn" onclick="inspectOne('${b.username}')">بررسی</button>
+          <button class="btn" onclick="analyzeOne('${b.username}')">تحلیل</button>
+          <button class="btn good" onclick="selectFactory('${b.username}')">نمونه</button>
+          <button class="btn warn" onclick="setBrandStatus('${b.username}','contacted')">پیام داده شد</button>
+          <button class="btn danger" onclick="setBrandStatus('${b.username}','rejected')">رد</button>
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+async function inspectOne(username){
+  try{toast("در حال بررسی "+username);await api("/instagram",{method:"POST",body:JSON.stringify({usernames:[username],save:true})});toast("بررسی شد");loadBrands();loadStats()}catch(e){toast(e.message)}
+}
+async function analyzeOne(username){
+  try{toast("در حال تحلیل "+username);await api("/analyze",{method:"POST",body:JSON.stringify({username,save:true,model:$("modelSelect").value})});toast("تحلیل شد");loadBrands();loadStats()}catch(e){toast(e.message)}
+}
+async function setBrandStatus(username,status){
+  try{await api("/brands/status",{method:"POST",body:JSON.stringify({username,status})});toast("وضعیت تغییر کرد");loadBrands();loadStats()}catch(e){toast(e.message)}
+}
+function selectFactory(username){
+  openTab("factory");$("fUsername").value=username;
+  const b=brands.find(x=>x.username===username);
+  if(b){$("fProductType").value=b.product_type||b.category||""; if(b.recent_images?.[0])$("fProduct").value=b.recent_images[0]}
+}
+
+async function makePrompts(){
+  try{
+    const body={kind:"image_prompts",username:$("fUsername").value,product:$("fProductType").value,images:[$("fProduct").value,$("fRef").value].filter(Boolean),save:true,model:$("modelSelect").value};
+    const data=await api("/generate",{method:"POST",body:JSON.stringify(body)});
+    $("factoryOut").textContent=JSON.stringify(data.result||data,null,2);toast("پرامپت ساخته شد");
+  }catch(e){$("factoryOut").textContent=e.message;toast(e.message)}
+}
+async function makeMessage(){
+  try{
+    const data=await api("/generate",{method:"POST",body:JSON.stringify({kind:"first_message",username:$("fUsername").value,language:"en",save:true,model:$("modelSelect").value})});
+    $("factoryOut").textContent=JSON.stringify(data.result||data,null,2);toast("پیام ساخته شد");
+  }catch(e){$("factoryOut").textContent=e.message;toast(e.message)}
+}
+
+(function init(){
+  $("apiUrl").value=localStorage.frasha_api_url||API_DEFAULT;
+  $("appKey").value=localStorage.frasha_app_key||"";
+  checkHealth();
+})();
+</script>
+</body>
+</html>
